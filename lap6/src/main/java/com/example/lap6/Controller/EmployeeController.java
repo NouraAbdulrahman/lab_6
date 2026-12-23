@@ -48,7 +48,7 @@ public class EmployeeController {
         return ResponseEntity.status(400).body(message);
     }
     for (Employee e:employees){
-        if (e.getID().equals(employee.getID())){
+        if (e.getID().equals(ID)){
             e.setName(employee.getName());
             e.setOnLeave(employee.isOnLeave());
             e.setAge(employee.getAge());
@@ -104,7 +104,7 @@ public class EmployeeController {
         return ResponseEntity.status(200).body(result);
     }
 
-    @GetMapping("/geAnnual/{ID}")
+    @PutMapping("/geAnnual/{ID}")
     public ResponseEntity<?> applyLeave(@PathVariable String ID) {
 
         for (Employee e : employees) {
